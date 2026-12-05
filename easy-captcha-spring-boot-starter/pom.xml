@@ -38,6 +38,23 @@
             <optional>true</optional>
         </dependency>
 
+        <!--
+            spring-data-commons 是 spring-data-redis 的传递依赖，但它必须被<b>显式</b>声明。
+            module-info.java 里 requires spring.data.commons，而 Eclipse/JDT 在计算模块路径时
+            只认项目的直接依赖，不看传递依赖——只靠传递依赖时 IDE 会报
+            "The project was not built since its build path is incomplete.
+             Cannot find the class file for org.springframework.data.util.CloseableIterator"，
+            尽管 Maven 因为把全部依赖都放上模块路径而能编译通过。
+
+            optional 与 starter-data-redis 保持一致：用户不引入 Redis 时，
+            这两个依赖都不会出现，模块声明里的 requires 也只是编译期需要。
+        -->
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-commons</artifactId>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
